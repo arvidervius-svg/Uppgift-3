@@ -29,7 +29,7 @@ if nivå == 1:
             if gissning[pos] == tal1[pos]:
                 resultat += "✔"
             elif gissning[pos] in tal1:
-                resultat += "X"
+                resultat += "🔲"
         
         i += 1
         a += 1
@@ -73,7 +73,7 @@ elif nivå == 2:
                 
         for pos in range(4):
             if gissning_kvar[pos] is not None and gissning_kvar[pos] in facit_kvar:
-                resultat += "X"
+                resultat += "🔲"
                 facit_kvar.remove(gissning_kvar[pos])
         
         a += 1
