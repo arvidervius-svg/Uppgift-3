@@ -16,7 +16,7 @@ if nivå == 1:
     a = 0
     historik = []
     tal1 = rand.sample(range(1, 7), 4)
-    print(*tal1)
+    
     
     while i != 13:
         svar = input("\nTalen?\n")
@@ -39,7 +39,10 @@ if nivå == 1:
             break
         if i == 12:
             print("\nDu förlorade, du har gissat 12 gånger.")
+            print(f"talet var:{facit}")
             break
+
+
             
         print(f"\nAntal gissningar: {a}")
         
@@ -50,7 +53,7 @@ elif nivå == 2:
     a = 0
     historik = []
     facit = [rand.randint(1, 8) for _ in range(4)]
-    print(*facit)
+    
     
     while i != 13:
         tal = input("\nTalen?\n")
@@ -80,6 +83,7 @@ elif nivå == 2:
             break
         if i == 12:
             print("\nDu förlorade, slut på gissningar.")
+            print(f"Talen var: {facit}")
             break
         
         
