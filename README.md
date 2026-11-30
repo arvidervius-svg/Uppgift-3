@@ -7,16 +7,16 @@ def skriv_historik(historik):
     print("-" * 32)
     for nummer, gissning, resultat in historik:
         print(f"{nummer:<4} {gissning:<15} {resultat or '-'}")
+print("Datorn kommer att slumpa fram en kod på fyra siffror mellan 1 och 6.\nDu ska försöka gissa denna kods siffror på max 12 drag.\nEfter respektive gissning så kommer du att få en respons:\nFör varje gissad korrekt siffra på korrekt plats i koden: ✔\nFör varje gissad korrekt siffra på fel plats i koden: 🔲\nFör de siffror som inte finns med i koden ges ingen markering.\n \nExempel: om den slumpade koden är 2315\noch du gissar 3165\nså blir responsen ✔ 🔲 🔲\n \nDu får välja mellan två svårighetsnivåer:\nLättare nivå: Alla siffror är garanterat olika\nSvårare nivå: Det kan finnas upprepningar av en eller flera siffror\n")
 
-
-nivå = int(input("Vilken svårighetsgrad vill du ha? (1 eller 2)\n"))
+nivå = int(input("Ange önskad nivå: lättare (1), svårare (2) ->\n"))
 
 if nivå == 1:
     i = 0
     a = 0
     historik = []
     tal1 = rand.sample(range(1, 7), 4)
-    
+    print(*tal1)
     
     while i != 13:
         svar = input("\nTalen?\n")
@@ -39,10 +39,7 @@ if nivå == 1:
             break
         if i == 12:
             print("\nDu förlorade, du har gissat 12 gånger.")
-            print(f"talet var:{facit}")
             break
-
-
             
         print(f"\nAntal gissningar: {a}")
         
@@ -53,7 +50,7 @@ elif nivå == 2:
     a = 0
     historik = []
     facit = [rand.randint(1, 8) for _ in range(4)]
-    
+    print(*facit)
     
     while i != 13:
         tal = input("\nTalen?\n")
@@ -83,9 +80,9 @@ elif nivå == 2:
             break
         if i == 12:
             print("\nDu förlorade, slut på gissningar.")
-            print(f"Talen var: {facit}")
             break
         
         
         i += 1
         
+
