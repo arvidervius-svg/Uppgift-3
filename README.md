@@ -11,6 +11,18 @@ def skriv_historik(historik):
         print(f"{nummer:<4} {gissning:<15} {resultat or '-'}")
 
 
+def las_gissning():
+    while True:
+        svar = input("\nTalen?\n")
+        siffror = svar.split()
+        if len(siffror) == 4 and all(
+            len(siffra) == 1 and siffra in "0123456789"
+            for siffra in siffror
+        ):
+            return [int(siffra) for siffra in siffror]
+        
+
+
 nivå = int(input("Vilken svårighetsgrad vill du ha? (1 eller 2)\n"))
 
 if nivå == 1:
@@ -21,15 +33,14 @@ if nivå == 1:
     
     
     while i != 13:
-        svar = input("\nTalen?\n")
-        gissning = [int(x) for x in svar.split()]
+        gissning = las_gissning()
         
         resultat = ""
         for pos in range(4):
             if gissning[pos] == tal1[pos]:
                 resultat += "✔"
             elif gissning[pos] in tal1:
-                resultat += "🔲"
+                resultat += "X"
         
         i += 1
         a += 1
@@ -58,8 +69,7 @@ elif nivå == 2:
     
     
     while i != 13:
-        tal = input("\nTalen?\n")
-        gissning = [int(x) for x in tal.split()]
+        gissning = las_gissning()
         
         facit_kvar = facit.copy()
         gissning_kvar = gissning.copy()
@@ -73,7 +83,7 @@ elif nivå == 2:
                 
         for pos in range(4):
             if gissning_kvar[pos] is not None and gissning_kvar[pos] in facit_kvar:
-                resultat += "🔲"
+                resultat += "X"
                 facit_kvar.remove(gissning_kvar[pos])
         
         a += 1
@@ -90,3 +100,5 @@ elif nivå == 2:
         
         i += 1
         
+
+    
