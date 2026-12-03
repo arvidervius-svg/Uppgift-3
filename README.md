@@ -1,5 +1,4 @@
 j = "j"
-n = "n"
 b = "j"
 while b == j:
     print("Datorn kommer att slumpa fram en kod på fyra siffror mellan 1 och 6.\nDu ska försöka gissa denna kods siffror på max 12 drag.\nEfter respektive gissning så kommer du att få en respons:\nFör varje gissad korrekt siffra på korrekt plats i koden: ✔\nFör varje gissad korrekt siffra på fel plats i koden: 🔲\nFör de siffror som inte finns med i koden ges ingen markering.\n \nExempel: om den slumpade koden är 2315\noch du gissar 3165\nså blir responsen ✔ 🔲 🔲\n \nDu får välja mellan två svårighetsnivåer:\nLättare nivå: Alla siffror är garanterat olika\nSvårare nivå: Det kan finnas upprepningar av en eller flera siffror\n")
